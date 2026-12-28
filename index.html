@@ -263,7 +263,7 @@
     .side-panel .menu-item.locked { opacity: 0.5; }
     .side-panel .menu-item.locked::before { content: '🔒 '; font-size: 0.8rem; }
 
-    /* --- МОДАЛЬНЫЕ ОКНА (ПЛАШКИ) --- */
+    /* --- МОДАЛЬНЫЕ ОКНА --- */
     .modal-overlay {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
       background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(8px);
@@ -327,7 +327,7 @@
     }
     .overlay.active { display: block; }
 
-    /* --- ФОНОВЫЕ КАРТИНКИ (свечи) --- */
+    /* --- ФОНОВЫЕ КАРТИНКИ --- */
     .bg-images-white {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
       pointer-events: none; z-index: 0; opacity: 0;
@@ -472,7 +472,7 @@
       text-align: center; white-space: nowrap;
     }
 
-    /* --- БЛОК "БОЛЬШОЙ КУРС" (ТЁМНАЯ ТЕМА) --- */
+    /* --- БЛОК "БОЛЬШОЙ КУРС" --- */
     .course-overlay {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
       background: rgba(10, 10, 10, 0.95);
@@ -773,7 +773,7 @@
           <span class="sub-text">Полезные посты, квизы, анонсы</span>
         </div>
         <div class="link-item">
-          <a href="javascript:void(0)" onclick="openPlatformModal()">Платформа для трейдинга</a>
+          <a href="https://bdclick.app/smart/TigaP3" target="_blank" rel="noopener">Платформа для трейдинга</a>
           <span class="sub-text">Промокод на +50% к депозиту действует от $10</span>
         </div>
         <div class="link-item">
@@ -830,19 +830,6 @@
         <button class="modal-btn" onclick="window.open('https://t.me/nedosygaem', '_blank')">Перейти в Telegram</button>
         <button class="modal-btn modal-btn-secondary" onclick="closeModal('courseRedirectModal')">Закрыть</button>
       </div>
-    </div>
-  </div>
-
-  <!-- ПЛАШКА: ПЛАТФОРМА ДЛЯ ТРЕЙДИНГА -->
-  <div class="modal-overlay" id="platformModal">
-    <div class="modal-box">
-      <h2>📈 Платформа для торговли</h2>
-      <p>Выберите подходящую ссылку для регистрации:</p>
-      <div class="modal-buttons">
-        <button class="modal-btn" onclick="window.open('https://po-ru4.click/main?utm_campaign=824687&utm_source=affiliate&utm_medium=sr&a=SlbrjqIdtGUp9p&al=1692856&ac=desyatdollarov&cid=925734&code=WELCOME50', '_blank')">Ссылка для РФ</button>
-        <button class="modal-btn modal-btn-secondary" onclick="window.open('https://u3.shortink.io/main?utm_campaign=824687&utm_source=affiliate&utm_medium=sr&a=SlbrjqIdtGUp9p&al=1692856&ac=desyatdollarov&cid=925734&code=WELCOME50', '_blank')">Ссылка для Остальных</button>
-      </div>
-      <button class="close-modal" onclick="closeModal('platformModal')">Закрыть</button>
     </div>
   </div>
 
@@ -962,7 +949,6 @@
           closeModal('chatModal');
           closeModal('guideModal');
           closeModal('courseRedirectModal');
-          closeModal('platformModal');
           closeCourse();
         }
       });
@@ -1059,11 +1045,6 @@
         closeMenu();
       };
 
-      window.openPlatformModal = function() {
-        document.getElementById('platformModal').classList.add('active');
-        document.body.classList.add('no-scroll');
-      };
-
       function closeCourse() {
         document.getElementById('courseOverlay').classList.remove('active');
         document.body.classList.remove('no-scroll');
@@ -1125,7 +1106,7 @@
           const rad = (angle * Math.PI) / 180;
           const x = radius * Math.sin(rad);
           const y = -radius * Math.cos(rad);
-          span.style.transform = `translate(calc(-50% + ${x}px + ${offsetX}px), calc(-50% + ${y}px + ${offsetY}px)) rotate(${angle}deg)`;
+          span.style.transform = `translate(calc(-50% + ${x}px + ${offsetX}px), calc(-50% + ${y}px + ${offsetY}px) rotate(${angle}deg)`;
           span.style.transformOrigin = '0 0';
           container.appendChild(span);
         });
